@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.6.33829.357
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RedGrape.Domain", "RedGrape.Domain\RedGrape.Domain.csproj", "{95712676-1291-4482-8BBD-E9A1E13CB833}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{69C624DF-CAF8-414A-9EAD-7FCB4CB2EA60}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RedGrape.DB", "Infrastructure\RedGrape.DB\RedGrape.DB.csproj", "{558531CD-096D-440E-8CEA-1075596E2412}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RedGrape.Application", "RedGrape.Application\RedGrape.Application.csproj", "{3F25F069-FAF8-48FB-AEF3-8F950CE36462}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RedGrape.Rest", "RedGrape.Rest\RedGrape.Rest.csproj", "{5B678EF5-6845-43FD-91C4-DC3E3E297F1B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{95712676-1291-4482-8BBD-E9A1E13CB833}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{95712676-1291-4482-8BBD-E9A1E13CB833}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{95712676-1291-4482-8BBD-E9A1E13CB833}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{95712676-1291-4482-8BBD-E9A1E13CB833}.Release|Any CPU.Build.0 = Release|Any CPU
+		{558531CD-096D-440E-8CEA-1075596E2412}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{558531CD-096D-440E-8CEA-1075596E2412}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{558531CD-096D-440E-8CEA-1075596E2412}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{558531CD-096D-440E-8CEA-1075596E2412}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F25F069-FAF8-48FB-AEF3-8F950CE36462}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F25F069-FAF8-48FB-AEF3-8F950CE36462}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F25F069-FAF8-48FB-AEF3-8F950CE36462}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F25F069-FAF8-48FB-AEF3-8F950CE36462}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B678EF5-6845-43FD-91C4-DC3E3E297F1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B678EF5-6845-43FD-91C4-DC3E3E297F1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B678EF5-6845-43FD-91C4-DC3E3E297F1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B678EF5-6845-43FD-91C4-DC3E3E297F1B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{558531CD-096D-440E-8CEA-1075596E2412} = {69C624DF-CAF8-414A-9EAD-7FCB4CB2EA60}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7237956E-92B7-48F7-865B-548B589E8479}
+	EndGlobalSection
+EndGlobal
