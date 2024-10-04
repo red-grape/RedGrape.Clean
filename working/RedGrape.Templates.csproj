@@ -4,12 +4,13 @@
     <!-- The package metadata. Fill in the properties marked as TODO below -->
     <!-- Follow the instructions on https://learn.microsoft.com/en-us/nuget/create-packages/package-authoring-best-practices -->
     <PackageId>RedGrape.Templates</PackageId>
-    <PackageVersion>1.1.1</PackageVersion>
+    <PackageVersion>1.1.2</PackageVersion>
     <Title>The RedGrape Templates</Title>
     <Authors>TheRedGrape</Authors>
     <Description>The RedGrape Templates</Description>
     <PackageTags>Clean Template</PackageTags>
     <PackageProjectUrl>https://github.com/red-grape/RedGrape.Clean</PackageProjectUrl>
+	<PackageIcon>resources\red-grape.png</PackageIcon>
 
     <!-- Keep package type as 'Template' to show the package as a template package on nuget.org and make your template available in dotnet new search.-->
     <PackageType>Template</PackageType>
@@ -38,5 +39,9 @@
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="" />
   </ItemGroup>
+  
+  <ItemGroup>  
+  <None Include="resources\red-grape.png" Pack="true" PackagePath="resources\" />  
+</ItemGroup>  
 
 </Project>
