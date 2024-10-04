@@ -1,0 +1,22 @@
+{
+    "$schema": "http://json.schemastore.org/template",
+    "author": "Reza Nazem",
+    "classifications": [ "Common", "Code" ],
+    "identity": "RedGrape.Clean.Template",
+    "name": "Tample of clean Artitechture .net core, C#",
+    "shortName": "RedGrape.Clean",
+    "tags": {
+      "language": "C#",
+      "type": "item"
+    },
+    "symbols": {
+      "Namespace":{
+        "type": "parameter",
+        "description": "The name of the code file and Namespace.",
+        "datatype": "text",
+        "replaces": "RedGrape",
+        "fileRename": "RedGrape",
+        "defaultValue": "RedGrape"
+      }
+    }
+  }
