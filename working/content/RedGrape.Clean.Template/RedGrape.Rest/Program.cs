@@ -9,6 +9,7 @@ using System.Text;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+var swaggerProjectName = builder.Environment.ApplicationName.Replace(".Rest", string.Empty);
 
 // Add services to the container.
 
@@ -26,7 +27,7 @@ builder.Services.AddApplicationsServices();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Your API", Version = "v1" });
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = $"{swaggerProjectName} API", Version = "v1" });
 });
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
 {
@@ -51,7 +52,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Red Grape API-V1");
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", $"{swaggerProjectName} API-V1");
     });
 }
 

@@ -1,0 +1,109 @@
+name: Release NuGet
+
+on:
+  pull_request_target:
+    branches:
+      - main
+    types:
+      - closed
+
+jobs:
+  release:
+    if: github.event.pull_request.merged == true
+    runs-on: windows-latest
+
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Calculate release version
+        shell: pwsh
+        run: |
+          $title = "${{ github.event.pull_request.title }}"
+          $csprojPath = "working/RedGrape.Templates.csproj"
+
+          [xml]$project = Get-Content $csprojPath
+          $versionNode = $project.SelectSingleNode("//PackageVersion")
+
+          if (-not $versionNode) {
+            throw "PackageVersion element was not found in $csprojPath."
+          }
+
+          $currentVersionText = $versionNode.InnerText
+          $currentVersion = [version]$currentVersionText
+
+          if ($title -match '^(feat!)(:|\(|\s|$)') {
+            $nextVersion = [version]::new($currentVersion.Major + 1, 0, 0)
+          }
+          elseif ($title -match '^feat(:|\(|\s|$)') {
+            $nextVersion = [version]::new($currentVersion.Major, $currentVersion.Minor + 1, 0)
+          }
+          elseif ($title -match '^fix(:|\(|\s|$)') {
+            $nextVersion = [version]::new($currentVersion.Major, $currentVersion.Minor, $currentVersion.Build + 1)
+          }
+          else {
+            throw "PR title must start with fix, feat, or feat!."
+          }
+
+          $versionNode.InnerText = $nextVersion.ToString()
+          $project.Save((Resolve-Path $csprojPath))
+
+          Write-Host "Current version: $currentVersionText"
+          Write-Host "Next version: $nextVersion"
+
+      - name: Commit version bump
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          [xml]$project = Get-Content "working/RedGrape.Templates.csproj"
+          $version = $project.SelectSingleNode("//PackageVersion").InnerText
+
+          git add working/RedGrape.Templates.csproj
+          git commit -m "bump template version $version"
+          git push origin HEAD:main
+
+      - name: Restore template package
+        run: dotnet restore working/RedGrape.Templates.csproj
+
+      - name: Build template package
+        run: dotnet build working/RedGrape.Templates.csproj -c Release --no-restore
+
+      - name: Pack template package
+        run: dotnet pack working/RedGrape.Templates.csproj -c Release --no-build
+
+      - name: NuGet login (OIDC)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USERNAME }}
+
+      - name: Publish package to NuGet
+        shell: pwsh
+        run: |
+          $package = Get-ChildItem -Path "working/bin/Release" -Filter "RedGrape.Templates.*.nupkg" |
+            Where-Object { $_.Name -notlike "*.symbols.nupkg" } |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+
+          if (-not $package) {
+            throw "No NuGet package found in working/bin/Release."
+          }
+
+          dotnet nuget push $package.FullName `
+            --source https://api.nuget.org/v3/index.json `
+            --api-key ${{ steps.login.outputs.NUGET_API_KEY }} `
+            --skip-duplicate
